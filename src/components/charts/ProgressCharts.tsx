@@ -17,7 +17,7 @@ export function ScoreTrendChart({
 
   if (data.length === 0) {
     return (
-      <div className="h-56 flex items-center justify-center border border-dashed border-slate-200 rounded-xl text-sm text-slate-500">
+      <div className="h-56 flex items-center justify-center border border-dashed border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-500 dark:text-slate-400">
         Belum ada data nilai untuk ditampilkan pada grafik.
       </div>
     );
@@ -49,21 +49,21 @@ export function ScoreTrendChart({
   return (
     <div className="w-full">
       <div className="flex items-center justify-between mb-3">
-        <h4 className="font-display text-sm font-semibold text-slate-900">{title}</h4>
+        <h4 className="font-display text-sm font-semibold text-slate-900 dark:text-slate-100">{title}</h4>
         {hoveredIdx !== null && coords[hoveredIdx] ? (
-          <span className="text-xs font-mono tabular-nums text-blue-700 font-medium">
+          <span className="text-xs font-mono tabular-nums text-blue-700 dark:text-blue-400 font-medium">
             {coords[hoveredIdx].label}: {coords[hoveredIdx].score}/100
           </span>
         ) : (
-          <span className="text-xs text-slate-500">Skala 0 – 100</span>
+          <span className="text-xs text-slate-500 dark:text-slate-400">Skala 0 – 100</span>
         )}
       </div>
 
       <svg viewBox={`0 0 ${width} ${height}`} className="w-full h-auto" role="img" aria-label={title}>
         <defs>
           <linearGradient id="scoreAreaGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#2563EB" stopOpacity="0.18" />
-            <stop offset="100%" stopColor="#2563EB" stopOpacity="0.01" />
+            <stop offset="0%" stopColor="#3B82F6" stopOpacity="0.24" />
+            <stop offset="100%" stopColor="#3B82F6" stopOpacity="0.01" />
           </linearGradient>
         </defs>
 
@@ -72,8 +72,23 @@ export function ScoreTrendChart({
           const y = padT + plotH - (tick / 100) * plotH;
           return (
             <g key={tick}>
-              <line x1={padL} y1={y} x2={width - padR} y2={y} stroke="#E2E8F0" strokeWidth="1" strokeDasharray={tick === 0 ? undefined : '3 3'} />
-              <text x={padL - 8} y={y + 4} textAnchor="end" fontSize="10" fill="#64748B" fontFamily="IBM Plex Mono">
+              <line
+                x1={padL}
+                y1={y}
+                x2={width - padR}
+                y2={y}
+                className="stroke-slate-200 dark:stroke-slate-700"
+                strokeWidth="1"
+                strokeDasharray={tick === 0 ? undefined : '3 3'}
+              />
+              <text
+                x={padL - 8}
+                y={y + 4}
+                textAnchor="end"
+                fontSize="10"
+                className="fill-slate-500 dark:fill-slate-400"
+                fontFamily="IBM Plex Mono"
+              >
                 {tick}
               </text>
             </g>
@@ -82,7 +97,7 @@ export function ScoreTrendChart({
 
         {areaPath && <path d={areaPath} fill="url(#scoreAreaGrad)" />}
         {coords.length > 1 && (
-          <path d={linePath} fill="none" stroke="#2563EB" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          <path d={linePath} fill="none" stroke="#3B82F6" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
         )}
 
         {coords.map((pt, idx) => (
@@ -96,8 +111,8 @@ export function ScoreTrendChart({
               cx={pt.x}
               cy={pt.y}
               r={hoveredIdx === idx ? 6 : 4.5}
-              fill={hoveredIdx === idx ? '#059669' : '#2563EB'}
-              stroke="#FFFFFF"
+              fill={hoveredIdx === idx ? '#10B981' : '#3B82F6'}
+              className="stroke-white dark:stroke-slate-900"
               strokeWidth="2"
             />
             <text
@@ -106,7 +121,7 @@ export function ScoreTrendChart({
               textAnchor="middle"
               fontSize="10"
               fontWeight="600"
-              fill="#0F172A"
+              className="fill-slate-900 dark:fill-slate-100"
               fontFamily="IBM Plex Mono"
             >
               {pt.score}
@@ -116,7 +131,7 @@ export function ScoreTrendChart({
               y={height - 10}
               textAnchor="middle"
               fontSize="10"
-              fill="#475569"
+              className="fill-slate-600 dark:fill-slate-400"
               fontFamily="DM Sans"
             >
               {pt.label.length > 12 ? `${pt.label.slice(0, 11)}…` : pt.label}
@@ -138,12 +153,12 @@ export function HorizontalBarComparison({
       {items.map((item) => (
         <div key={item.label} className="space-y-1">
           <div className="flex items-center justify-between text-xs">
-            <span className="font-medium text-slate-800 truncate pr-2">{item.label}</span>
-            <span className="font-mono tabular-nums text-slate-700 font-semibold shrink-0">
+            <span className="font-medium text-slate-800 dark:text-slate-200 truncate pr-2">{item.label}</span>
+            <span className="font-mono tabular-nums text-slate-700 dark:text-slate-300 font-semibold shrink-0">
               {item.value}%{item.detail ? ` · ${item.detail}` : ''}
             </span>
           </div>
-          <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div className="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
             <div
               className="h-full bg-gradient-to-r from-blue-600 to-emerald-500 rounded-full transition-all duration-200"
               style={{ width: `${Math.min(100, Math.max(0, item.value))}%` }}

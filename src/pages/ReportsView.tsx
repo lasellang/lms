@@ -103,7 +103,7 @@ export function ReportsView() {
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.download = `laporan_nilai_lms_suciati.csv`;
+      link.download = `laporan_nilai_lms_alisha_amaliah.csv`;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -115,10 +115,10 @@ export function ReportsView() {
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900">
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-slate-100">
               Nilai dan Laporan Belajar
             </h1>
-            <p className="text-sm text-slate-600 mt-1">
+            <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
               Rekapitulasi nilai tugas, nilai kuis, rata-rata capaian, dan persentase penyelesaian materi siswa.
             </p>
           </div>
@@ -127,7 +127,7 @@ export function ReportsView() {
             <select
               value={selectedClassId}
               onChange={(e) => setSelectedClassId(e.target.value)}
-              className="px-3.5 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-lg outline-none focus:border-blue-600"
+              className="px-3.5 py-2 text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg outline-none focus:border-blue-600 dark:focus:border-blue-500"
               aria-label="Filter kelas laporan"
             >
               <option value="all">Semua Kelas</option>
@@ -150,21 +150,21 @@ export function ReportsView() {
 
         {/* Summary Metrics */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="bg-white border border-slate-200 rounded-xl p-5">
-            <p className="text-xs text-slate-500">Total Siswa Dievaluasi</p>
-            <p className="font-display text-3xl font-bold text-slate-900 tabular-nums mt-1.5">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
+            <p className="text-xs text-slate-500 dark:text-slate-400">Total Siswa Dievaluasi</p>
+            <p className="font-display text-3xl font-bold text-slate-900 dark:text-slate-100 tabular-nums mt-1.5">
               {rows.length}
             </p>
           </div>
-          <div className="bg-white border border-slate-200 rounded-xl p-5">
-            <p className="text-xs text-slate-500">Rata-Rata Nilai Kelas</p>
-            <p className="font-display text-3xl font-bold text-blue-700 tabular-nums mt-1.5">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
+            <p className="text-xs text-slate-500 dark:text-slate-400">Rata-Rata Nilai Kelas</p>
+            <p className="font-display text-3xl font-bold text-blue-700 dark:text-blue-400 tabular-nums mt-1.5">
               {classAvgAll}
             </p>
           </div>
-          <div className="bg-white border border-slate-200 rounded-xl p-5">
-            <p className="text-xs text-slate-500">Rata-Rata Penyelesaian Materi</p>
-            <p className="font-display text-3xl font-bold text-emerald-700 tabular-nums mt-1.5">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
+            <p className="text-xs text-slate-500 dark:text-slate-400">Rata-Rata Penyelesaian Materi</p>
+            <p className="font-display text-3xl font-bold text-emerald-700 dark:text-emerald-400 tabular-nums mt-1.5">
               {avgCompletion}%
             </p>
           </div>
@@ -172,15 +172,15 @@ export function ReportsView() {
 
         {/* Charts */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-5 sm:p-6">
+          <div className="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 sm:p-6">
             <ScoreTrendChart
               data={rows.map((r) => ({ label: r.name.split(' ')[0], score: r.overallAvg }))}
               title="Grafik Perbandingan Nilai Akhir Siswa"
             />
           </div>
 
-          <div className="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-5 sm:p-6">
-            <h3 className="font-display text-sm font-semibold text-slate-900 mb-4">
+          <div className="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 sm:p-6">
+            <h3 className="font-display text-sm font-semibold text-slate-900 dark:text-slate-100 mb-4">
               Persentase Penyelesaian Materi
             </h3>
             <HorizontalBarComparison
@@ -194,14 +194,14 @@ export function ReportsView() {
         </div>
 
         {/* Grade Table */}
-        <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-          <div className="px-6 py-4 border-b border-slate-200">
-            <h2 className="font-display text-base font-bold text-slate-900">Daftar Nilai Siswa</h2>
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+          <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800">
+            <h2 className="font-display text-base font-bold text-slate-900 dark:text-slate-100">Daftar Nilai Siswa</h2>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">
+                <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 text-xs font-semibold text-slate-600 dark:text-slate-400">
                   <th className="py-3 px-6">Nama Siswa</th>
                   <th className="py-3 px-4 text-right">Rata-Rata Tugas</th>
                   <th className="py-3 px-4 text-right">Rata-Rata Kuis</th>
@@ -209,23 +209,23 @@ export function ReportsView() {
                   <th className="py-3 px-6 text-right">Penyelesaian Materi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 text-sm">
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
                 {rows.map((r) => (
-                  <tr key={r.id} className="hover:bg-slate-50/70">
+                  <tr key={r.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
                     <td className="py-3.5 px-6">
-                      <p className="font-semibold text-slate-900">{r.name}</p>
-                      <p className="text-xs text-slate-500">{r.email}</p>
+                      <p className="font-semibold text-slate-900 dark:text-slate-100">{r.name}</p>
+                      <p className="text-xs text-slate-500 dark:text-slate-400">{r.email}</p>
                     </td>
-                    <td className="py-3.5 px-4 text-right font-mono tabular-nums text-slate-700">
+                    <td className="py-3.5 px-4 text-right font-mono tabular-nums text-slate-700 dark:text-slate-300">
                       {r.avgTask ?? '—'}
                     </td>
-                    <td className="py-3.5 px-4 text-right font-mono tabular-nums text-slate-700">
+                    <td className="py-3.5 px-4 text-right font-mono tabular-nums text-slate-700 dark:text-slate-300">
                       {r.avgQuiz ?? '—'}
                     </td>
-                    <td className="py-3.5 px-4 text-right font-mono tabular-nums font-bold text-blue-700">
+                    <td className="py-3.5 px-4 text-right font-mono tabular-nums font-bold text-blue-700 dark:text-blue-400">
                       {r.overallAvg}
                     </td>
-                    <td className="py-3.5 px-6 text-right font-mono tabular-nums text-emerald-700 font-semibold">
+                    <td className="py-3.5 px-6 text-right font-mono tabular-nums text-emerald-700 dark:text-emerald-400 font-semibold">
                       {r.matPct}%
                     </td>
                   </tr>
@@ -273,39 +273,39 @@ export function ReportsView() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900">
+        <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-slate-100">
           Nilai dan Kemajuan Belajar Saya
         </h1>
-        <p className="text-sm text-slate-600 mt-1">
-          Pantau nilai tugas, hasil kuis, rata-rata capaian, serta progres penyelesaian modul Matematika.
+        <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+          Pantau nilai tugas, hasil kuis, rata-rata capaian, serta progres penyelesaian modul Informatika.
         </p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-white border border-slate-200 rounded-xl p-5">
-          <p className="text-xs text-slate-500">Rata-Rata Nilai</p>
-          <p className="font-display text-3xl font-bold text-blue-700 tabular-nums mt-1.5">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
+          <p className="text-xs text-slate-500 dark:text-slate-400">Rata-Rata Nilai</p>
+          <p className="font-display text-3xl font-bold text-blue-700 dark:text-blue-400 tabular-nums mt-1.5">
             {avgPersonal > 0 ? avgPersonal : '—'}
           </p>
         </div>
-        <div className="bg-white border border-slate-200 rounded-xl p-5">
-          <p className="text-xs text-slate-500">Penyelesaian Materi</p>
-          <p className="font-display text-3xl font-bold text-emerald-700 tabular-nums mt-1.5">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
+          <p className="text-xs text-slate-500 dark:text-slate-400">Penyelesaian Materi</p>
+          <p className="font-display text-3xl font-bold text-emerald-700 dark:text-emerald-400 tabular-nums mt-1.5">
             {matPct}%
           </p>
-          <p className="text-xs text-slate-500 mt-1 tabular-nums">
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 tabular-nums">
             {doneMaterials.length} dari {myMaterials.length} materi
           </p>
         </div>
-        <div className="bg-white border border-slate-200 rounded-xl p-5">
-          <p className="text-xs text-slate-500">Total Evaluasi Dinilai</p>
-          <p className="font-display text-3xl font-bold text-slate-900 tabular-nums mt-1.5">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
+          <p className="text-xs text-slate-500 dark:text-slate-400">Total Evaluasi Dinilai</p>
+          <p className="font-display text-3xl font-bold text-slate-900 dark:text-slate-100 tabular-nums mt-1.5">
             {records.length}
           </p>
         </div>
       </div>
 
-      <div className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 sm:p-6">
         <ScoreTrendChart
           data={records.map((r, i) => ({
             label: `${r.kind} ${i + 1}`,
@@ -315,30 +315,30 @@ export function ReportsView() {
         />
       </div>
 
-      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-        <div className="px-6 py-4 border-b border-slate-200">
-          <h2 className="font-display text-base font-bold text-slate-900">Rincian Nilai Tugas & Kuis</h2>
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+        <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800">
+          <h2 className="font-display text-base font-bold text-slate-900 dark:text-slate-100">Rincian Nilai Tugas & Kuis</h2>
         </div>
         {records.length === 0 ? (
-          <p className="p-6 text-sm text-slate-500">Belum ada tugas atau kuis yang dinilai.</p>
+          <p className="p-6 text-sm text-slate-500 dark:text-slate-400">Belum ada tugas atau kuis yang dinilai.</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">
+                <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 text-xs font-semibold text-slate-600 dark:text-slate-400">
                   <th className="py-3 px-6">Evaluasi</th>
                   <th className="py-3 px-4">Kategori</th>
                   <th className="py-3 px-4">Tanggal</th>
                   <th className="py-3 px-6 text-right">Nilai</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 text-sm">
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
                 {records.map((rec, idx) => (
-                  <tr key={idx}>
-                    <td className="py-3.5 px-6 font-medium text-slate-900">{rec.title}</td>
-                    <td className="py-3.5 px-4 text-xs text-slate-600">{rec.kind}</td>
-                    <td className="py-3.5 px-4 text-xs text-slate-500 tabular-nums">{rec.date}</td>
-                    <td className="py-3.5 px-6 text-right font-mono font-bold text-emerald-700 tabular-nums">
+                  <tr key={idx} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
+                    <td className="py-3.5 px-6 font-medium text-slate-900 dark:text-slate-100">{rec.title}</td>
+                    <td className="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-400">{rec.kind}</td>
+                    <td className="py-3.5 px-4 text-xs text-slate-500 dark:text-slate-400 tabular-nums">{rec.date}</td>
+                    <td className="py-3.5 px-6 text-right font-mono font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">
                       {rec.score}/100
                     </td>
                   </tr>

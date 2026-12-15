@@ -15,8 +15,11 @@ import {
   UserRole,
 } from '../types/lms';
 
-const STORAGE_KEY = 'lms_suciati_state_v1';
-const AUTH_USER_KEY = 'lms_suciati_active_user_v1';
+const STORAGE_KEY = 'lms_alisha_state_v2';
+const AUTH_USER_KEY = 'lms_alisha_active_user_v2';
+const THEME_STORAGE_KEY = 'lms_alisha_theme_v1';
+
+export type ThemeMode = 'light' | 'dark';
 
 interface RegisterPayload {
   fullName: string;
@@ -71,6 +74,9 @@ interface CreateQuizPayload {
 interface LMSContextValue {
   state: LMSState;
   currentUser: User | null;
+  theme: ThemeMode;
+  setTheme: (mode: ThemeMode) => void;
+  toggleTheme: () => void;
   toasts: ToastMessage[];
   showToast: (type: ToastMessage['type'], title: string, description?: string) => void;
   dismissToast: (id: string) => void;
@@ -119,10 +125,35 @@ function loadActiveUserId(): string | null {
   }
 }
 
+function loadInitialTheme(): ThemeMode {
+  try {
+    const saved = localStorage.getItem(THEME_STORAGE_KEY);
+    if (saved === 'dark' || saved === 'light') return saved;
+  } catch {
+    // Ignore storage errors
+  }
+  return 'light';
+}
+
 export function LMSProvider({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<LMSState>(loadInitialState);
   const [activeUserId, setActiveUserId] = useState<string | null>(loadActiveUserId);
+  const [theme, setThemeState] = useState<ThemeMode>(loadInitialTheme);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === 'dark') {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // Ignore storage errors
+    }
+  }, [theme]);
 
   useEffect(() => {
     try {
@@ -152,6 +183,19 @@ export function LMSProvider({ children }: { children: React.ReactNode }) {
     window.setTimeout(() => {
       setToasts((prev) => prev.filter((t) => t.id !== id));
     }, 4000);
+  };
+
+  const setTheme = (mode: ThemeMode) => {
+    setThemeState(mode);
+    showToast(
+      'info',
+      mode === 'dark' ? 'Mode Gelap Diaktifkan' : 'Mode Terang Diaktifkan',
+      'Preferensi tampilan Anda tersimpan otomatis.'
+    );
+  };
+
+  const toggleTheme = () => {
+    setTheme(theme === 'dark' ? 'light' : 'dark');
   };
 
   const dismissToast = (id: string) => {
@@ -247,7 +291,7 @@ export function LMSProvider({ children }: { children: React.ReactNode }) {
 
   const logout = () => {
     setActiveUserId(null);
-    showToast('info', 'Anda telah keluar dari LMS Suciati.');
+    showToast('info', 'Anda telah keluar dari LMS Alisha Amaliah.');
   };
 
   const resetPasswordSimulation = (identifier: string, newPassword: string) => {
@@ -659,6 +703,9 @@ export function LMSProvider({ children }: { children: React.ReactNode }) {
       value={{
         state,
         currentUser,
+        theme,
+        setTheme,
+        toggleTheme,
         toasts,
         showToast,
         dismissToast,

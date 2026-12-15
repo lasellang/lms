@@ -135,7 +135,7 @@ export function MaterialsView({
               setSelectedOptions({});
               setCheckedQuestions({});
             }}
-            className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-slate-900"
+            className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100"
           >
             <ArrowLeft className="w-4 h-4" />
             Kembali ke Daftar Materi
@@ -147,7 +147,7 @@ export function MaterialsView({
               onClick={() => toggleMaterialCompleted(activeMaterial.id)}
               className={`inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg transition-colors ${
                 isCompleted
-                  ? 'bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100'
+                  ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100 dark:hover:bg-emerald-900/60'
                   : 'bg-emerald-600 text-white hover:bg-emerald-700'
               }`}
             >
@@ -158,20 +158,20 @@ export function MaterialsView({
         </div>
 
         {/* Title & Objectives */}
-        <article className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6">
+        <article className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 space-y-6">
           <div>
-            <div className="text-xs text-slate-500">
-              {parentClass?.name ?? 'Matematika XI'} · Modul {activeMaterial.topicOrder} · Estimasi{' '}
+            <div className="text-xs text-slate-500 dark:text-slate-400">
+              {parentClass?.name ?? 'Informatika XI'} · Modul {activeMaterial.topicOrder} · Estimasi{' '}
               {activeMaterial.estimatedMinutes} menit
             </div>
-            <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1.5">
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-slate-100 mt-1.5">
               {activeMaterial.title}
             </h1>
           </div>
 
-          <div className="p-4 sm:p-5 bg-blue-50/70 border border-blue-200 rounded-xl">
-            <h2 className="font-display text-sm font-bold text-blue-900 mb-2">Tujuan Pembelajaran</h2>
-            <ul className="space-y-1.5 text-sm text-slate-700 list-disc pl-5">
+          <div className="p-4 sm:p-5 bg-blue-50/70 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 rounded-xl">
+            <h2 className="font-display text-sm font-bold text-blue-900 dark:text-blue-200 mb-2">Tujuan Pembelajaran</h2>
+            <ul className="space-y-1.5 text-sm text-slate-700 dark:text-slate-300 list-disc pl-5">
               {activeMaterial.objectives.map((obj, idx) => (
                 <li key={idx}>{obj}</li>
               ))}
@@ -180,18 +180,18 @@ export function MaterialsView({
 
           {/* Summary & Key Formula */}
           <section className="space-y-3">
-            <h2 className="font-display text-lg font-bold text-slate-900">Ringkasan Materi</h2>
-            <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+            <h2 className="font-display text-lg font-bold text-slate-900 dark:text-slate-100">Ringkasan Materi</h2>
+            <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
               {activeMaterial.summary}
             </p>
-            <div className="p-4 rounded-xl bg-slate-900 text-white font-mono text-xs sm:text-sm overflow-x-auto">
+            <div className="p-4 rounded-xl bg-slate-900 dark:bg-slate-950 border border-slate-800 text-white font-mono text-xs sm:text-sm overflow-x-auto">
               {activeMaterial.formulaHighlight}
             </div>
           </section>
 
           {/* Interactive SVG Diagram */}
           <section className="space-y-3">
-            <h2 className="font-display text-lg font-bold text-slate-900">
+            <h2 className="font-display text-lg font-bold text-slate-900 dark:text-slate-100">
               Ilustrasi & Eksplorasi Diagram Interaktif
             </h2>
             <InteractiveMathDiagram type={activeMaterial.diagramType} />
@@ -199,23 +199,23 @@ export function MaterialsView({
 
           {/* Worked Examples */}
           <section className="space-y-4">
-            <h2 className="font-display text-lg font-bold text-slate-900">
+            <h2 className="font-display text-lg font-bold text-slate-900 dark:text-slate-100">
               Contoh Soal dan Pembahasan
             </h2>
             {activeMaterial.examples.map((ex, idx) => (
-              <div key={idx} className="border border-slate-200 rounded-xl p-4 sm:p-5 space-y-3">
-                <p className="text-sm font-semibold text-slate-900">
+              <div key={idx} className="border border-slate-200 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-800/40 rounded-xl p-4 sm:p-5 space-y-3">
+                <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                   Contoh {idx + 1}: {ex.question}
                 </p>
-                <div className="space-y-1.5 text-xs sm:text-sm text-slate-700">
+                <div className="space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
                   {ex.steps.map((step, sIdx) => (
                     <p key={sIdx} className="flex items-start gap-2">
-                      <span className="font-mono text-blue-700 font-semibold">{sIdx + 1}.</span>
+                      <span className="font-mono text-blue-700 dark:text-blue-400 font-semibold">{sIdx + 1}.</span>
                       <span>{step}</span>
                     </p>
                   ))}
                 </div>
-                <div className="pt-2 border-t border-slate-100 text-xs sm:text-sm font-mono font-bold text-emerald-700">
+                <div className="pt-2 border-t border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-mono font-bold text-emerald-700 dark:text-emerald-400">
                   Jadi, {ex.answer}
                 </div>
               </div>
@@ -225,8 +225,8 @@ export function MaterialsView({
           {/* Interactive Practice Questions */}
           <section className="space-y-4">
             <div className="flex items-center gap-2">
-              <HelpCircle className="w-5 h-5 text-blue-700" />
-              <h2 className="font-display text-lg font-bold text-slate-900">
+              <HelpCircle className="w-5 h-5 text-blue-700 dark:text-blue-400" />
+              <h2 className="font-display text-lg font-bold text-slate-900 dark:text-slate-100">
                 Latihan Soal Interaktif
               </h2>
             </div>
@@ -237,8 +237,8 @@ export function MaterialsView({
               const isRight = picked === pq.correctIndex;
 
               return (
-                <div key={pq.id} className="border border-slate-200 rounded-xl p-4 sm:p-5 space-y-3 bg-slate-50/50">
-                  <p className="text-sm font-semibold text-slate-900">
+                <div key={pq.id} className="border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-3 bg-slate-50/50 dark:bg-slate-800/50">
+                  <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                     Latihan {qIdx + 1}. {pq.prompt}
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -254,8 +254,8 @@ export function MaterialsView({
                           }}
                           className={`text-left px-3.5 py-2.5 rounded-lg border text-xs sm:text-sm transition-colors ${
                             active
-                              ? 'bg-blue-50 border-blue-600 text-blue-900 font-semibold'
-                              : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+                              ? 'bg-blue-50 dark:bg-blue-950/60 border-blue-600 dark:border-blue-500 text-blue-900 dark:text-blue-200 font-semibold'
+                              : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
                           }`}
                         >
                           <span className="font-mono font-semibold mr-2">
@@ -272,7 +272,7 @@ export function MaterialsView({
                       type="button"
                       disabled={picked === undefined}
                       onClick={() => setCheckedQuestions((prev) => ({ ...prev, [pq.id]: true }))}
-                      className="px-4 py-2 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 disabled:bg-slate-300 rounded-lg transition-colors"
+                      className="px-4 py-2 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 disabled:bg-slate-300 dark:disabled:bg-slate-700 rounded-lg transition-colors"
                     >
                       Periksa Jawaban
                     </button>
@@ -282,8 +282,8 @@ export function MaterialsView({
                     <div
                       className={`p-3.5 rounded-lg border text-xs sm:text-sm ${
                         isRight
-                          ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
-                          : 'bg-rose-50 border-rose-200 text-rose-900'
+                          ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200'
+                          : 'bg-rose-50 dark:bg-rose-950/60 border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-200'
                       }`}
                     >
                       <p className="font-semibold">
@@ -298,8 +298,8 @@ export function MaterialsView({
           </section>
 
           {!isTeacher && (
-            <div className="pt-4 border-t border-slate-200 flex items-center justify-between gap-4">
-              <p className="text-xs text-slate-600">
+            <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4">
+              <p className="text-xs text-slate-600 dark:text-slate-400">
                 Sudah memahami seluruh materi dan latihan soal di atas?
               </p>
               <button
@@ -307,7 +307,7 @@ export function MaterialsView({
                 onClick={() => toggleMaterialCompleted(activeMaterial.id)}
                 className={`inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold rounded-lg transition-colors ${
                   isCompleted
-                    ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                    ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800'
                     : 'bg-emerald-600 text-white hover:bg-emerald-700'
                 }`}
               >
@@ -325,11 +325,11 @@ export function MaterialsView({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900">
-            Materi Pembelajaran Matematika Kelas XI
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-slate-100">
+            Materi Pembelajaran Informatika Kelas XI
           </h1>
-          <p className="text-sm text-slate-600 mt-1">
-            Pelajari modul interaktif lengkap dengan ringkasan rumus, diagram visual, contoh soal, dan latihan.
+          <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+            Pelajari modul interaktif lengkap dengan ringkasan konsep, simulator visual, contoh kasus, dan latihan.
           </p>
         </div>
 
@@ -348,19 +348,19 @@ export function MaterialsView({
       {/* Filters */}
       <div className="flex flex-col sm:flex-row gap-3">
         <div className="relative flex-1">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-slate-400 dark:text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Cari topik materi (contoh: Fungsi Invers, Busur)..."
-            className="w-full pl-10 pr-4 py-2.5 text-sm bg-white border border-slate-200 rounded-xl outline-none focus:border-blue-600"
+            placeholder="Cari topik materi (contoh: Flowchart, Stack, SQL)..."
+            className="w-full pl-10 pr-4 py-2.5 text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-800 rounded-xl outline-none focus:border-blue-600 dark:focus:border-blue-500"
           />
         </div>
         <select
           value={filterClassId}
           onChange={(e) => setFilterClassId(e.target.value)}
-          className="px-4 py-2.5 text-sm bg-white border border-slate-200 rounded-xl outline-none focus:border-blue-600"
+          className="px-4 py-2.5 text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-800 rounded-xl outline-none focus:border-blue-600 dark:focus:border-blue-500"
           aria-label="Filter berdasarkan kelas"
         >
           <option value="all">Semua Kelas</option>
@@ -374,9 +374,9 @@ export function MaterialsView({
 
       {/* Materials Grid */}
       {visibleMaterials.length === 0 ? (
-        <div className="bg-white border border-dashed border-slate-300 rounded-2xl p-10 text-center">
-          <p className="text-base font-semibold text-slate-800">Materi tidak ditemukan</p>
-          <p className="text-sm text-slate-500 mt-1">
+        <div className="bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 rounded-2xl p-10 text-center">
+          <p className="text-base font-semibold text-slate-800 dark:text-slate-200">Materi tidak ditemukan</p>
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
             Ubah kata kunci pencarian atau pilih kelas lain.
           </p>
         </div>
@@ -389,30 +389,30 @@ export function MaterialsView({
             return (
               <div
                 key={mat.id}
-                className="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col justify-between hover:border-blue-300 transition-colors"
+                className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 flex flex-col justify-between hover:border-blue-300 dark:hover:border-blue-700 transition-colors"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 text-xs text-slate-500">
+                  <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
                     <span>
                       Modul {mat.topicOrder} · {cls?.name ?? 'Kelas XI'}
                     </span>
                     {isDone && (
-                      <span className="inline-flex items-center gap-1 text-emerald-700 font-semibold">
+                      <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-semibold">
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         Selesai
                       </span>
                     )}
                   </div>
-                  <h2 className="font-display text-lg font-bold text-slate-900 mt-2">
+                  <h2 className="font-display text-lg font-bold text-slate-900 dark:text-slate-100 mt-2">
                     {mat.title}
                   </h2>
-                  <p className="text-xs sm:text-sm text-slate-600 mt-2 line-clamp-3 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-2 line-clamp-3 leading-relaxed">
                     {mat.summary}
                   </p>
                 </div>
 
-                <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
-                  <span className="inline-flex items-center gap-1.5 text-xs text-slate-500">
+                <div className="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+                  <span className="inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
                     <Clock className="w-3.5 h-3.5" />
                     {mat.estimatedMinutes} menit
                   </span>
@@ -433,11 +433,11 @@ export function MaterialsView({
 
       {/* Teacher Create Material Modal */}
       {isCreateVisible && (
-        <div className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white border border-slate-200 rounded-2xl max-w-2xl w-full p-6 my-8 max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/75 flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-2xl w-full p-6 my-8 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="font-display text-lg font-bold text-slate-900">Tambah Materi Pembelajaran</h3>
-              <button type="button" onClick={closeCreateModal} className="p-1 text-slate-400 hover:text-slate-700">
+              <h3 className="font-display text-lg font-bold text-slate-900 dark:text-slate-100">Tambah Materi Pembelajaran</h3>
+              <button type="button" onClick={closeCreateModal} className="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -445,11 +445,11 @@ export function MaterialsView({
             <form onSubmit={handleCreateMaterial} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">Pilih Kelas</label>
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Pilih Kelas</label>
                   <select
                     value={matClassId}
                     onChange={(e) => setMatClassId(e.target.value)}
-                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg outline-none focus:border-blue-600"
+                    className="w-full px-3 py-2 text-sm bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg outline-none focus:border-blue-600 dark:focus:border-blue-500"
                   >
                     {state.classes.map((c) => (
                       <option key={c.id} value={c.id}>
@@ -459,125 +459,125 @@ export function MaterialsView({
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">Estimasi Durasi (menit)</label>
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Estimasi Durasi (menit)</label>
                   <input
                     type="number"
                     min={5}
                     max={120}
                     value={matMinutes}
                     onChange={(e) => setMatMinutes(Number(e.target.value))}
-                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg outline-none focus:border-blue-600"
+                    className="w-full px-3 py-2 text-sm bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg outline-none focus:border-blue-600 dark:focus:border-blue-500"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">Judul Materi</label>
+                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Judul Materi</label>
                 <input
                   type="text"
                   value={matTitle}
                   onChange={(e) => setMatTitle(e.target.value)}
-                  placeholder="Contoh: Persamaan Garis Singgung Melalui Titik pada Lingkaran"
-                  className="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg outline-none focus:border-blue-600"
+                  placeholder="Contoh: Normalisasi Basis Data 1NF, 2NF, 3NF"
+                  className="w-full px-3.5 py-2 text-sm bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg outline-none focus:border-blue-600 dark:focus:border-blue-500"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">Rumus Utama</label>
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Sintaks / Konsep Kunci</label>
                   <input
                     type="text"
                     value={matFormula}
                     onChange={(e) => setMatFormula(e.target.value)}
-                    placeholder="Contoh: x₁x + y₁y = r²"
-                    className="w-full px-3 py-2 text-sm font-mono border border-slate-300 rounded-lg outline-none focus:border-blue-600"
+                    placeholder="Contoh: SELECT * FROM tabel WHERE id = 1;"
+                    className="w-full px-3 py-2 text-sm font-mono bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg outline-none focus:border-blue-600 dark:focus:border-blue-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">Jenis Diagram Interaktif</label>
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Jenis Simulator Interaktif</label>
                   <select
                     value={matDiagram}
                     onChange={(e) => setMatDiagram(e.target.value as MathDiagramType)}
-                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg outline-none focus:border-blue-600"
+                    className="w-full px-3 py-2 text-sm bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg outline-none focus:border-blue-600 dark:focus:border-blue-500"
                   >
-                    <option value="custom">Grafik Fungsi Linear Interaktif</option>
-                    <option value="composition">Mesin Fungsi Komposisi</option>
-                    <option value="inverse">Grafik Fungsi Invers</option>
-                    <option value="arc">Lingkaran & Busur</option>
-                    <option value="tangent">Garis Singgung Dua Lingkaran</option>
-                    <option value="angles">Sudut Pusat & Sudut Keliling</option>
+                    <option value="custom">Gerbang Logika Biner (AND/OR/XOR)</option>
+                    <option value="flowchart">Diagram Alir (Flowchart IF-ELSE)</option>
+                    <option value="stack_queue">Simulator Stack & Queue</option>
+                    <option value="network">Topologi Star & Jaringan LAN</option>
+                    <option value="database">Simulator Query SQL (WHERE)</option>
+                    <option value="cipher">Enkripsi Caesar Cipher</option>
                   </select>
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">
+                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
                   Tujuan Pembelajaran (1 baris per poin)
                 </label>
                 <textarea
                   rows={2}
                   value={matObjectives}
                   onChange={(e) => setMatObjectives(e.target.value)}
-                  className="w-full px-3.5 py-2 text-xs border border-slate-300 rounded-lg outline-none focus:border-blue-600"
+                  className="w-full px-3.5 py-2 text-xs bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg outline-none focus:border-blue-600 dark:focus:border-blue-500"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">Ringkasan Materi</label>
+                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Ringkasan Materi</label>
                 <textarea
                   rows={3}
                   value={matSummary}
                   onChange={(e) => setMatSummary(e.target.value)}
                   placeholder="Tuliskan penjelasan konsep utama materi secara ringkas dan jelas..."
-                  className="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg outline-none focus:border-blue-600"
+                  className="w-full px-3.5 py-2 text-sm bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg outline-none focus:border-blue-600 dark:focus:border-blue-500"
                 />
               </div>
 
-              <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-3">
-                <p className="text-xs font-bold text-slate-800">Contoh Soal & Pembahasan (Opsional)</p>
+              <div className="p-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl space-y-3">
+                <p className="text-xs font-bold text-slate-800 dark:text-slate-200">Contoh Soal & Pembahasan (Opsional)</p>
                 <input
                   type="text"
                   value={exQuestion}
                   onChange={(e) => setExQuestion(e.target.value)}
                   placeholder="Pertanyaan contoh soal..."
-                  className="w-full px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-lg"
+                  className="w-full px-3 py-1.5 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg"
                 />
                 <textarea
                   rows={2}
                   value={exSteps}
                   onChange={(e) => setExSteps(e.target.value)}
                   placeholder="Langkah penyelesaian (pisahkan dengan baris baru)..."
-                  className="w-full px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-lg"
+                  className="w-full px-3 py-1.5 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg"
                 />
                 <input
                   type="text"
                   value={exAnswer}
                   onChange={(e) => setExAnswer(e.target.value)}
                   placeholder="Jawaban akhir contoh soal..."
-                  className="w-full px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-lg"
+                  className="w-full px-3 py-1.5 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg"
                 />
               </div>
 
-              <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-3">
-                <p className="text-xs font-bold text-slate-800">Latihan Soal Interaktif (Opsional)</p>
+              <div className="p-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl space-y-3">
+                <p className="text-xs font-bold text-slate-800 dark:text-slate-200">Latihan Soal Interaktif (Opsional)</p>
                 <input
                   type="text"
                   value={pqPrompt}
                   onChange={(e) => setPqPrompt(e.target.value)}
                   placeholder="Pertanyaan latihan..."
-                  className="w-full px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-lg"
+                  className="w-full px-3 py-1.5 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg"
                 />
                 <div className="grid grid-cols-2 gap-2">
-                  <input type="text" value={pqOptA} onChange={(e) => setPqOptA(e.target.value)} placeholder="Opsi A" className="px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-lg" />
-                  <input type="text" value={pqOptB} onChange={(e) => setPqOptB(e.target.value)} placeholder="Opsi B" className="px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-lg" />
-                  <input type="text" value={pqOptC} onChange={(e) => setPqOptC(e.target.value)} placeholder="Opsi C" className="px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-lg" />
-                  <input type="text" value={pqOptD} onChange={(e) => setPqOptD(e.target.value)} placeholder="Opsi D" className="px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-lg" />
+                  <input type="text" value={pqOptA} onChange={(e) => setPqOptA(e.target.value)} placeholder="Opsi A" className="px-3 py-1.5 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg" />
+                  <input type="text" value={pqOptB} onChange={(e) => setPqOptB(e.target.value)} placeholder="Opsi B" className="px-3 py-1.5 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg" />
+                  <input type="text" value={pqOptC} onChange={(e) => setPqOptC(e.target.value)} placeholder="Opsi C" className="px-3 py-1.5 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg" />
+                  <input type="text" value={pqOptD} onChange={(e) => setPqOptD(e.target.value)} placeholder="Opsi D" className="px-3 py-1.5 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg" />
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   <select
                     value={pqCorrect}
                     onChange={(e) => setPqCorrect(Number(e.target.value))}
-                    className="px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-lg"
+                    className="px-3 py-1.5 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg"
                   >
                     <option value={0}>Kunci: A</option>
                     <option value={1}>Kunci: B</option>
@@ -589,7 +589,7 @@ export function MaterialsView({
                     value={pqExplanation}
                     onChange={(e) => setPqExplanation(e.target.value)}
                     placeholder="Penjelasan kunci..."
-                    className="sm:col-span-2 px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-lg"
+                    className="sm:col-span-2 px-3 py-1.5 text-xs bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg"
                   />
                 </div>
               </div>
@@ -598,7 +598,7 @@ export function MaterialsView({
                 <button
                   type="button"
                   onClick={closeCreateModal}
-                  className="px-4 py-2 text-xs font-semibold text-slate-700 border border-slate-300 rounded-lg"
+                  className="px-4 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800"
                 >
                   Batal
                 </button>

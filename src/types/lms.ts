@@ -24,11 +24,11 @@ export interface LMSClass {
 }
 
 export type MathDiagramType =
-  | 'composition'
-  | 'inverse'
-  | 'arc'
-  | 'tangent'
-  | 'angles'
+  | 'flowchart'
+  | 'stack_queue'
+  | 'network'
+  | 'database'
+  | 'cipher'
   | 'custom';
 
 export interface WorkedExample {

@@ -3,15 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>LMS Suciati — Platform Pembelajaran Matematika SMK Kelas XI</title>
+    <title>LMS Alisha Amaliah — Platform Pembelajaran Informatika SMK Kelas XI</title>
     <meta
       name="description"
-      content="LMS Suciati (EduMath LMS) adalah platform pembelajaran digital interaktif untuk mata pelajaran Matematika SMK Kelas XI: materi, diagram geometri, tugas, kuis otomatis, dan laporan nilai."
+      content="LMS Alisha Amaliah adalah platform pembelajaran digital interaktif untuk mata pelajaran Informatika SMK Kelas XI: materi algoritma, struktur data, jaringan, basis data, tugas, kuis otomatis, dan laporan nilai."
     />
-    <meta property="og:title" content="LMS Suciati — Platform Pembelajaran Matematika SMK Kelas XI" />
+    <meta property="og:title" content="LMS Alisha Amaliah — Platform Pembelajaran Informatika SMK Kelas XI" />
     <meta
       property="og:description"
-      content="Belajar Matematika Lebih Mudah, Kapan Saja dan di Mana Saja. Platform pembelajaran digital untuk guru dan siswa SMK Kelas XI."
+      content="Belajar Informatika Lebih Mudah, Kapan Saja dan di Mana Saja. Platform pembelajaran digital untuk guru dan siswa SMK Kelas XI."
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -21,8 +21,17 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('lms_alisha_theme_v1') === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-900">
+  <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased selection:bg-blue-100 selection:text-blue-900 dark:selection:bg-blue-900 dark:selection:text-blue-100">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
