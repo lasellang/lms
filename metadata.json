@@ -1,0 +1,6 @@
+{
+  "name": "LMS Suciati",
+  "description": "Platform Learning Management System (EduMath LMS) untuk pembelajaran Matematika SMK Kelas XI yang interaktif, modern, dan responsif.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

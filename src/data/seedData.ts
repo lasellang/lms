@@ -1,0 +1,576 @@
+import { LMSState } from '../types/lms';
+
+export const ASSETS = {
+  heroClassroom: '/src/assets/images/hero_lms_classroom_1797305583396.jpg',
+  mathGeometry: '/src/assets/images/feature_math_geometry_1797305584517.jpg',
+  avatarGuru: '/src/assets/images/avatar_guru_suciati_1797305583660.jpg',
+  avatarSiswa: '/src/assets/images/avatar_student_rizky_1797305583935.jpg',
+};
+
+export const INITIAL_LMS_STATE: LMSState = {
+  users: [
+    {
+      id: 'guru-1',
+      fullName: 'Ibu Suciati, S.Pd.',
+      email: 'suciati@smkn1.sch.id',
+      school: 'SMK Negeri 1 Nusantara',
+      username: 'suciati',
+      password: 'password123',
+      role: 'guru',
+      avatarUrl: ASSETS.avatarGuru,
+    },
+    {
+      id: 'siswa-1',
+      fullName: 'Nadia Putri',
+      email: 'nadia@smkn1.sch.id',
+      school: 'SMK Negeri 1 Nusantara',
+      username: 'nadia',
+      password: 'password123',
+      role: 'siswa',
+      avatarUrl: ASSETS.avatarSiswa,
+    },
+    {
+      id: 'siswa-2',
+      fullName: 'Bagas Pratama',
+      email: 'bagas@smkn1.sch.id',
+      school: 'SMK Negeri 1 Nusantara',
+      username: 'bagas',
+      password: 'password123',
+      role: 'siswa',
+    },
+    {
+      id: 'siswa-3',
+      fullName: 'Siti Rahmawati',
+      email: 'siti@smkn1.sch.id',
+      school: 'SMK Negeri 1 Nusantara',
+      username: 'siti',
+      password: 'password123',
+      role: 'siswa',
+    },
+    {
+      id: 'siswa-4',
+      fullName: 'Dimas Saputra',
+      email: 'dimas@smkn1.sch.id',
+      school: 'SMK Negeri 1 Nusantara',
+      username: 'dimas',
+      password: 'password123',
+      role: 'siswa',
+    },
+    {
+      id: 'siswa-5',
+      fullName: 'Aulia Maharani',
+      email: 'aulia@smkn1.sch.id',
+      school: 'SMK Negeri 1 Nusantara',
+      username: 'aulia',
+      password: 'password123',
+      role: 'siswa',
+    },
+  ],
+  classes: [
+    {
+      id: 'kelas-1',
+      name: 'Matematika XI TKJ 1',
+      subject: 'Matematika SMK Kelas XI',
+      grade: 'Kelas XI',
+      description:
+        'Kelas digital pembelajaran Matematika wajib SMK Kelas XI Semester Genap: Fungsi Komposisi, Fungsi Invers, dan Geometri Lingkaran.',
+      code: 'MTK-XI-TKJ1',
+      teacherId: 'guru-1',
+      studentIds: ['siswa-1', 'siswa-2', 'siswa-3', 'siswa-4'],
+      createdAt: '2026-07-15',
+    },
+    {
+      id: 'kelas-2',
+      name: 'Matematika XI RPL 2',
+      subject: 'Matematika SMK Kelas XI',
+      grade: 'Kelas XI',
+      description:
+        'Kelas kolaboratif Matematika Kelas XI untuk jurusan Rekayasa Perangkat Lunak dengan fokus pemodelan fungsi dan geometri terapan.',
+      code: 'MTK-XI-RPL2',
+      teacherId: 'guru-1',
+      studentIds: ['siswa-4', 'siswa-5'],
+      createdAt: '2026-07-18',
+    },
+  ],
+  materials: [
+    {
+      id: 'mat-1',
+      classId: 'kelas-1',
+      title: 'Fungsi Komposisi',
+      topicOrder: 1,
+      estimatedMinutes: 35,
+      objectives: [
+        'Memahami konsep penggabungan dua fungsi secara berurutan menjadi satu fungsi komposisi.',
+        'Menentukan rumus (f o g)(x) dan (g o f)(x) dari dua fungsi aljabar yang diketahui.',
+        'Menyelesaikan masalah kontekstual teknik dan produksi SMK menggunakan fungsi komposisi.',
+      ],
+      summary:
+        'Fungsi komposisi adalah penggabungan operasi dua fungsi f(x) dan g(x) secara berurutan sehingga menghasilkan fungsi baru. Notasi (f o g)(x) dibaca "f bundaran g dari x", yang berarti nilai x dipetakan terlebih dahulu oleh fungsi g, kemudian hasilnya dipetakan oleh fungsi f: (f o g)(x) = f(g(x)). Perlu diingat bahwa operasi komposisi fungsi umumnya tidak bersifat komutatif, sehingga (f o g)(x) tidak sama dengan (g o f)(x).',
+      formulaHighlight: '(f o g)(x) = f(g(x))   dan   (g o f)(x) = g(f(x))',
+      diagramType: 'composition',
+      examples: [
+        {
+          question: 'Diketahui f(x) = 2x + 3 dan g(x) = x - 5. Tentukan nilai dari (f o g)(4)!',
+          steps: [
+            'Hitung nilai fungsi bagian dalam g(4) terlebih dahulu: g(4) = 4 - 5 = -1.',
+            'Substitusikan hasil g(4) = -1 ke fungsi f: f(-1) = 2(-1) + 3.',
+            'Sederhanakan hasil akhir: -2 + 3 = 1.',
+          ],
+          answer: '(f o g)(4) = 1',
+        },
+        {
+          question: 'Jika f(x) = 3x - 2 dan g(x) = x² + 1, tentukan rumus fungsi (f o g)(x)!',
+          steps: [
+            'Gunakan definisi (f o g)(x) = f(g(x)).',
+            'Substitusikan g(x) = x² + 1 ke setiap variabel x pada f(x): f(x² + 1) = 3(x² + 1) - 2.',
+            'Jabarkan: 3x² + 3 - 2 = 3x² + 1.',
+          ],
+          answer: '(f o g)(x) = 3x² + 1',
+        },
+      ],
+      practiceQuestions: [
+        {
+          id: 'pq-1a',
+          prompt: 'Diketahui f(x) = 2x - 1 dan g(x) = x + 4. Nilai dari (f o g)(3) adalah...',
+          options: ['11', '13', '9', '15'],
+          correctIndex: 1,
+          explanation: 'g(3) = 3 + 4 = 7, lalu f(7) = 2(7) - 1 = 13.',
+        },
+        {
+          id: 'pq-1b',
+          prompt: 'Jika f(x) = x + 2 dan g(x) = 3x, maka rumus (g o f)(x) adalah...',
+          options: ['3x + 2', '3x + 6', 'x + 6', '6x + 2'],
+          correctIndex: 1,
+          explanation: '(g o f)(x) = g(f(x)) = g(x + 2) = 3(x + 2) = 3x + 6.',
+        },
+      ],
+      createdAt: '2026-08-01',
+      completedByStudentIds: ['siswa-1', 'siswa-2', 'siswa-3'],
+    },
+    {
+      id: 'mat-2',
+      classId: 'kelas-1',
+      title: 'Fungsi Invers',
+      topicOrder: 2,
+      estimatedMinutes: 40,
+      objectives: [
+        'Menjelaskan syarat suatu fungsi memiliki invers (fungsi bijektif / korespondensi satu-satu).',
+        'Menentukan rumus fungsi invers f⁻¹(x) dari fungsi linear dan rasional sederhana.',
+        'Memahami hubungan geometris grafik f(x) dan f⁻¹(x) yang simetris terhadap garis y = x.',
+      ],
+      summary:
+        'Fungsi invers adalah fungsi kebalikan yang memetakan kembali setiap anggota daerah hasil (kodomain) ke daerah asal (domain) semula. Jika f memetakan a ke b atau f(a) = b, maka inversnya f⁻¹ memetakan b kembali ke a atau f⁻¹(b) = a. Secara grafik, kurva f⁻¹(x) merupakan hasil pencerminan kurva f(x) terhadap garis identitas y = x.',
+      formulaHighlight: 'y = f(x)  <=>  x = f⁻¹(y)   |   f(x) = ax + b  =>  f⁻¹(x) = (x - b) / a',
+      diagramType: 'inverse',
+      examples: [
+        {
+          question: 'Tentukan fungsi invers f⁻¹(x) dari fungsi linear f(x) = 2x - 4!',
+          steps: [
+            'Misalkan y = f(x), sehingga y = 2x - 4.',
+            'Nyatakan x dalam y: y + 4 = 2x, maka x = (y + 4) / 2.',
+            'Ganti kembali variabel y dengan x untuk memperoleh f⁻¹(x) = (x + 4) / 2.',
+          ],
+          answer: 'f⁻¹(x) = (x + 4) / 2',
+        },
+      ],
+      practiceQuestions: [
+        {
+          id: 'pq-2a',
+          prompt: 'Diketahui f(x) = 5x - 10. Nilai dari f⁻¹(15) adalah...',
+          options: ['3', '5', '7', '65'],
+          correctIndex: 1,
+          explanation: 'f⁻¹(x) = (x + 10) / 5, sehingga f⁻¹(15) = (15 + 10) / 5 = 5.',
+        },
+        {
+          id: 'pq-2b',
+          prompt: 'Grafik fungsi invers f⁻¹(x) selalu merupakan pencerminan grafik f(x) terhadap garis...',
+          options: ['Sumbu X (y = 0)', 'Sumbu Y (x = 0)', 'Garis y = x', 'Garis y = -x'],
+          correctIndex: 2,
+          explanation: 'Pertukaran koordinat (a, b) menjadi (b, a) adalah pencerminan terhadap garis y = x.',
+        },
+      ],
+      createdAt: '2026-08-05',
+      completedByStudentIds: ['siswa-1', 'siswa-2'],
+    },
+    {
+      id: 'mat-3',
+      classId: 'kelas-1',
+      title: 'Lingkaran dan Busur Lingkaran',
+      topicOrder: 3,
+      estimatedMinutes: 35,
+      objectives: [
+        'Mengidentifikasi unsur-unsur lingkaran (pusat, jari-jari, tali busur, busur, dan juring).',
+        'Menghitung panjang busur lingkaran berdasarkan besar sudut pusat dan jari-jari.',
+        'Menghitung luas juring lingkaran dalam aplikasi teknik mesin dan desain SMK.',
+      ],
+      summary:
+        'Lingkaran adalah himpunan semua titik pada bidang datar yang berjarak sama (jari-jari r) terhadap suatu titik pusat tertentu. Busur lingkaran merupakan bagian lengkung dari keliling lingkaran yang dibatasi oleh dua titik. Perbandingan panjang busur terhadap keliling lingkaran sama dengan perbandingan besar sudut pusat (α) terhadap 360°.',
+      formulaHighlight: 'Panjang Busur = (α / 360°) × 2πr   |   Luas Juring = (α / 360°) × πr²',
+      diagramType: 'arc',
+      examples: [
+        {
+          question:
+            'Sebuah roda gigi memiliki jari-jari 14 cm. Hitung panjang busur yang dibentuk oleh sudut pusat 90° (π = 22/7)!',
+          steps: [
+            'Hitung keliling penuh lingkaran: K = 2 × (22/7) × 14 = 88 cm.',
+            'Kalikan keliling dengan rasio sudut pusat: (90° / 360°) = 1/4.',
+            'Panjang busur = 1/4 × 88 = 22 cm.',
+          ],
+          answer: 'Panjang busur = 22 cm',
+        },
+      ],
+      practiceQuestions: [
+        {
+          id: 'pq-3a',
+          prompt: 'Jika jari-jari lingkaran r = 21 cm dan sudut pusat α = 60° (π = 22/7), maka panjang busurnya adalah...',
+          options: ['11 cm', '22 cm', '44 cm', '66 cm'],
+          correctIndex: 1,
+          explanation: 'Keliling = 2 × (22/7) × 21 = 132 cm. Panjang busur = (60/360) × 132 = 22 cm.',
+        },
+      ],
+      createdAt: '2026-08-10',
+      completedByStudentIds: ['siswa-2'],
+    },
+    {
+      id: 'mat-4',
+      classId: 'kelas-1',
+      title: 'Garis Singgung Lingkaran',
+      topicOrder: 4,
+      estimatedMinutes: 45,
+      objectives: [
+        'Memahami sifat utama garis singgung yang selalu tegak lurus dengan jari-jari di titik singgung.',
+        'Menghitung panjang garis singgung persekutuan luar (GSPL) dua lingkaran.',
+        'Menghitung panjang garis singgung persekutuan dalam (GSPD) untuk aplikasi sistem sabuk katrol.',
+      ],
+      summary:
+        'Garis singgung lingkaran adalah garis yang memotong lingkaran tepat di satu titik (titik singgung) dan membentuk sudut siku-siku (90°) terhadap jari-jari lingkaran. Pada dua lingkaran dengan jari-jari R dan r serta jarak antarpusat d, kita dapat menghitung panjang garis singgung persekutuan luar dan dalam menggunakan Teorema Pythagoras.',
+      formulaHighlight: 'GSPL = √(d² - (R - r)²)   |   GSPD = √(d² - (R + r)²)',
+      diagramType: 'tangent',
+      examples: [
+        {
+          question:
+            'Dua katrol berjari-jari R = 10 cm dan r = 4 cm terpisah sejauh d = 10 cm antar pusatnya. Tentukan panjang sabuk garis singgung persekutuan luar!',
+          steps: [
+            'Tentukan selisih jari-jari: R - r = 10 - 4 = 6 cm.',
+            'Terapkan rumus GSPL: l = √(d² - (R - r)²) = √(10² - 6²).',
+            'Hitung nilai akar: √(100 - 36) = √64 = 8 cm.',
+          ],
+          answer: 'Panjang garis singgung persekutuan luar = 8 cm',
+        },
+      ],
+      practiceQuestions: [
+        {
+          id: 'pq-4a',
+          prompt: 'Dua lingkaran berjari-jari 7 cm dan 2 cm memiliki jarak antar pusat 15 cm. Panjang garis singgung persekutuan dalamnya adalah...',
+          options: ['10 cm', '12 cm', '13 cm', '14 cm'],
+          correctIndex: 1,
+          explanation: 'GSPD = √(15² - (7 + 2)²) = √(225 - 81) = √144 = 12 cm.',
+        },
+      ],
+      createdAt: '2026-08-14',
+      completedByStudentIds: [],
+    },
+    {
+      id: 'mat-5',
+      classId: 'kelas-1',
+      title: 'Hubungan Sudut Pusat dan Sudut Keliling',
+      topicOrder: 5,
+      estimatedMinutes: 35,
+      objectives: [
+        'Membedakan sudut pusat dan sudut keliling pada sebuah lingkaran.',
+        'Membuktikan dan menggunakan sifat bahwa sudut pusat bernilai 2 kali sudut keliling jika menghadap busur yang sama.',
+        'Menyelesaikan perhitungan sudut pada segiempat tali busur dan sudut keliling menghadap diameter.',
+      ],
+      summary:
+        'Sudut pusat adalah sudut yang titik sudutnya berada di pusat lingkaran dan kaki-kakinya merupakan jari-jari. Sudut keliling adalah sudut yang titik sudutnya terletak pada keliling lingkaran dan kaki-kakinya berupa tali busur. Apabila sudut pusat dan sudut keliling menghadap busur yang sama, maka besar sudut pusat selalu dua kali besar sudut keliling.',
+      formulaHighlight: '∠Pusat = 2 × ∠Keliling   |   ∠Keliling menghadap diameter = 90°',
+      diagramType: 'angles',
+      examples: [
+        {
+          question:
+            'Diketahui titik A, B, dan C terletak pada keliling lingkaran dengan pusat O. Jika ∠AOB = 110°, berapakah besar ∠ACB?',
+          steps: [
+            'Perhatikan bahwa ∠AOB adalah sudut pusat dan ∠ACB adalah sudut keliling yang sama-sama menghadap busur AB.',
+            'Gunakan hubungan ∠ACB = 1/2 × ∠AOB.',
+            'Hitung: 1/2 × 110° = 55°.',
+          ],
+          answer: '∠ACB = 55°',
+        },
+      ],
+      practiceQuestions: [
+        {
+          id: 'pq-5a',
+          prompt: 'Jika besar sudut keliling ∠ACB = 38° menghadap busur AB, maka besar sudut pusat ∠AOB adalah...',
+          options: ['19°', '38°', '76°', '142°'],
+          correctIndex: 2,
+          explanation: 'Sudut pusat = 2 × sudut keliling = 2 × 38° = 76°.',
+        },
+      ],
+      createdAt: '2026-08-18',
+      completedByStudentIds: [],
+    },
+    {
+      id: 'mat-6',
+      classId: 'kelas-2',
+      title: 'Fungsi Komposisi untuk Algoritma',
+      topicOrder: 1,
+      estimatedMinutes: 30,
+      objectives: [
+        'Menghubungkan konsep fungsi komposisi dengan pemanggilan fungsi berantai pada pemrograman.',
+        'Menentukan nilai fungsi komposisi f(g(x)) secara tepat.',
+      ],
+      summary:
+        'Dalam rekayasa perangkat lunak, fungsi komposisi bekerja seperti pipeline transformasi data: keluaran dari fungsi pertama g(x) menjadi masukan langsung bagi fungsi kedua f(y).',
+      formulaHighlight: 'pipe(g, f)(x) = f(g(x))',
+      diagramType: 'composition',
+      examples: [
+        {
+          question: 'Diketahui validasi g(x) = x + 10 dan skala f(y) = 2y. Hitung f(g(5))!',
+          steps: ['g(5) = 5 + 10 = 15', 'f(15) = 2 × 15 = 30'],
+          answer: 'f(g(5)) = 30',
+        },
+      ],
+      practiceQuestions: [
+        {
+          id: 'pq-6a',
+          prompt: 'Jika g(x) = 2x dan f(x) = x - 3, berapakah (f o g)(6)?',
+          options: ['6', '9', '12', '15'],
+          correctIndex: 1,
+          explanation: 'g(6) = 12, maka f(12) = 12 - 3 = 9.',
+        },
+      ],
+      createdAt: '2026-08-19',
+      completedByStudentIds: ['siswa-4', 'siswa-5'],
+    },
+  ],
+  assignments: [
+    {
+      id: 'tgs-1',
+      classId: 'kelas-1',
+      title: 'Tugas 1: Penerapan Fungsi Komposisi & Invers',
+      description:
+        'Selesaikan 2 soal berikut dan tuliskan langkah penyelesaiannya:\n1. Biaya produksi x unit komponen jaringan adalah C(x) = 15.000x + 50.000. Jika harga jual total setelah pajak adalah P(c) = 1,1c, tentukan rumus P(C(x))!\n2. Tentukan fungsi invers dari f(x) = 4x - 12 dan hitung nilai f⁻¹(20)!',
+      dueDate: '2026-12-22',
+      maxScore: 100,
+      createdAt: '2026-12-01',
+    },
+    {
+      id: 'tgs-2',
+      classId: 'kelas-1',
+      title: 'Tugas 2: Proyek Perhitungan Busur & Garis Singgung Katrol',
+      description:
+        'Sebuah sistem transmisi mesin memiliki dua katrol berjari-jari R = 14 cm dan r = 6 cm dengan jarak kedua pusat d = 17 cm. Hitunglah:\na) Panjang garis singgung persekutuan luar (GSPL).\nb) Panjang busur katrol besar jika sudut pusat sektor kontak adalah 120° (π = 22/7).',
+      dueDate: '2026-12-28',
+      maxScore: 100,
+      createdAt: '2026-12-08',
+    },
+  ],
+  submissions: [
+    {
+      id: 'sub-1',
+      assignmentId: 'tgs-1',
+      studentId: 'siswa-1',
+      answerText:
+        '1. P(C(x)) = 1,1(15.000x + 50.000) = 16.500x + 55.000.\n2. y = 4x - 12 => x = (y + 12)/4, jadi f⁻¹(x) = (x + 12)/4. Untuk x = 20, f⁻¹(20) = (20 + 12)/4 = 8.',
+      attachmentName: 'jawaban_fungsi_nadia.pdf',
+      submittedAt: '2026-12-05',
+      score: 94,
+      feedback: 'Langkah perhitungan sangat runtut dan hasilnya tepat sekali. Pertahankan!',
+      gradedAt: '2026-12-06',
+    },
+    {
+      id: 'sub-2',
+      assignmentId: 'tgs-1',
+      studentId: 'siswa-2',
+      answerText:
+        '1. P(C(x)) = 16.500x + 55.000.\n2. f⁻¹(x) = (x + 12)/4, maka f⁻¹(20) = 8.',
+      attachmentName: 'tugas1_bagas.jpg',
+      submittedAt: '2026-12-06',
+    },
+    {
+      id: 'sub-3',
+      assignmentId: 'tgs-1',
+      studentId: 'siswa-3',
+      answerText:
+        '1. P(C(x)) = 1,1(15.000x + 50.000) = 16.500x + 55.000.\n2. f⁻¹(x) = (x - 12)/4 -> f⁻¹(20) = 2.',
+      submittedAt: '2026-12-07',
+      score: 78,
+      feedback: 'Nomor 1 sudah benar. Pada nomor 2 perhatikan tanda pindah ruas dari -12 menjadi +12.',
+      gradedAt: '2026-12-08',
+    },
+  ],
+  quizzes: [
+    {
+      id: 'kuis-1',
+      classId: 'kelas-1',
+      title: 'Kuis 1: Fungsi Komposisi & Fungsi Invers',
+      description: 'Evaluasi pemahaman konsep komposisi dua fungsi dan penentuan fungsi invers aljabar.',
+      durationMinutes: 15,
+      createdAt: '2026-12-03',
+      questions: [
+        {
+          id: 'q1-1',
+          prompt: 'Diketahui f(x) = 3x + 1 dan g(x) = x - 4. Nilai dari (f o g)(6) adalah...',
+          options: ['5', '7', '15', '19'],
+          correctIndex: 1,
+          explanation: 'g(6) = 6 - 4 = 2. Selanjutnya f(2) = 3(2) + 1 = 7.',
+        },
+        {
+          id: 'q1-2',
+          prompt: 'Jika f(x) = 2x + 5 dan g(x) = 3x - 1, maka rumus (f o g)(x) adalah...',
+          options: ['6x + 3', '6x + 4', '6x - 3', '5x + 4'],
+          correctIndex: 0,
+          explanation: '(f o g)(x) = 2(3x - 1) + 5 = 6x - 2 + 5 = 6x + 3.',
+        },
+        {
+          id: 'q1-3',
+          prompt: 'Fungsi invers dari f(x) = 4x - 8 adalah f⁻¹(x) = ...',
+          options: ['(x - 8)/4', '(x + 8)/4', '4x + 8', '(x + 2)/4'],
+          correctIndex: 1,
+          explanation: 'y = 4x - 8 => 4x = y + 8 => x = (y + 8)/4.',
+        },
+        {
+          id: 'q1-4',
+          prompt: 'Diketahui f(x) = (x + 6) / 2. Nilai f⁻¹(5) adalah...',
+          options: ['2', '4', '8', '16'],
+          correctIndex: 1,
+          explanation: 'f⁻¹(x) = 2x - 6, sehingga f⁻¹(5) = 2(5) - 6 = 4.',
+        },
+      ],
+    },
+    {
+      id: 'kuis-2',
+      classId: 'kelas-1',
+      title: 'Kuis 2: Lingkaran, Garis Singgung & Sudut',
+      description: 'Uji kompetensi menghitung panjang busur, garis singgung persekutuan, serta sudut pusat dan keliling.',
+      durationMinutes: 20,
+      createdAt: '2026-12-10',
+      questions: [
+        {
+          id: 'q2-1',
+          prompt: 'Sebuah lingkaran berjari-jari 14 cm memiliki sudut pusat 45°. Panjang busurnya adalah... (π = 22/7)',
+          options: ['5,5 cm', '11 cm', '22 cm', '44 cm'],
+          correctIndex: 1,
+          explanation: 'Keliling = 2 × (22/7) × 14 = 88 cm. Panjang busur = (45/360) × 88 = 1/8 × 88 = 11 cm.',
+        },
+        {
+          id: 'q2-2',
+          prompt: 'Sudut yang dibentuk antara garis singgung lingkaran dan jari-jari di titik singgung selalu sebesar...',
+          options: ['45°', '60°', '90°', '180°'],
+          correctIndex: 2,
+          explanation: 'Garis singgung lingkaran selalu tegak lurus (90°) terhadap jari-jari di titik singgung.',
+        },
+        {
+          id: 'q2-3',
+          prompt: 'Dua lingkaran berjari-jari 9 cm dan 4 cm memiliki jarak pusat 13 cm. Panjang garis singgung persekutuan luarnya adalah...',
+          options: ['10 cm', '12 cm', '14 cm', '15 cm'],
+          correctIndex: 1,
+          explanation: 'GSPL = √(13² - (9 - 4)²) = √(169 - 25) = √144 = 12 cm.',
+        },
+        {
+          id: 'q2-4',
+          prompt: 'Jika sudut pusat ∠AOB = 136°, maka besar sudut keliling ∠ACB yang menghadap busur yang sama adalah...',
+          options: ['34°', '68°', '136°', '272°'],
+          correctIndex: 1,
+          explanation: 'Sudut keliling = 1/2 × sudut pusat = 1/2 × 136° = 68°.',
+        },
+      ],
+    },
+  ],
+  quizAttempts: [
+    {
+      id: 'qa-1',
+      quizId: 'kuis-1',
+      studentId: 'siswa-1',
+      answers: [1, 0, 1, 1],
+      score: 100,
+      correctCount: 4,
+      totalQuestions: 4,
+      completedAt: '2026-12-04',
+    },
+    {
+      id: 'qa-2',
+      quizId: 'kuis-1',
+      studentId: 'siswa-2',
+      answers: [1, 0, 0, 1],
+      score: 75,
+      correctCount: 3,
+      totalQuestions: 4,
+      completedAt: '2026-12-04',
+    },
+    {
+      id: 'qa-3',
+      quizId: 'kuis-1',
+      studentId: 'siswa-3',
+      answers: [1, 1, 1, 1],
+      score: 75,
+      correctCount: 3,
+      totalQuestions: 4,
+      completedAt: '2026-12-05',
+    },
+    {
+      id: 'qa-4',
+      quizId: 'kuis-1',
+      studentId: 'siswa-4',
+      answers: [0, 0, 1, 2],
+      score: 50,
+      correctCount: 2,
+      totalQuestions: 4,
+      completedAt: '2026-12-06',
+    },
+  ],
+  announcements: [
+    {
+      id: 'ann-1',
+      classId: 'kelas-1',
+      authorId: 'guru-1',
+      title: 'Persiapan Evaluasi Bab Lingkaran Minggu Depan',
+      content:
+        'Anak-anak kelas XI TKJ 1, silakan pelajari modul Garis Singgung Lingkaran dan Sudut Pusat-Keliling serta selesaikan Kuis 2 sebelum hari Jumat pukul 21.00 WIB.',
+      createdAt: '2026-12-12',
+    },
+    {
+      id: 'ann-2',
+      classId: 'kelas-1',
+      authorId: 'guru-1',
+      title: 'Pembahasan Tugas 1 Sudah Dapat Dilihat',
+      content:
+        'Bagi yang sudah mengumpulkan Tugas 1, sebagian nilai dan umpan balik sudah Ibu berikan di menu Tugas. Silakan cek catatan perbaikannya ya.',
+      createdAt: '2026-12-08',
+    },
+  ],
+  activities: [
+    {
+      id: 'act-1',
+      classId: 'kelas-1',
+      actorName: 'Nadia Putri',
+      actorRole: 'siswa',
+      action: 'Menyelesaikan materi Fungsi Invers',
+      timestamp: '2 jam lalu',
+    },
+    {
+      id: 'act-2',
+      classId: 'kelas-1',
+      actorName: 'Bagas Pratama',
+      actorRole: 'siswa',
+      action: 'Mengumpulkan Tugas 1: Penerapan Fungsi Komposisi & Invers',
+      timestamp: '5 jam lalu',
+    },
+    {
+      id: 'act-3',
+      classId: 'kelas-1',
+      actorName: 'Ibu Suciati, S.Pd.',
+      actorRole: 'guru',
+      action: 'Mempublikasikan Kuis 2: Lingkaran, Garis Singgung & Sudut',
+      timestamp: '1 hari lalu',
+    },
+    {
+      id: 'act-4',
+      classId: 'kelas-1',
+      actorName: 'Siti Rahmawati',
+      actorRole: 'siswa',
+      action: 'Meraih nilai 75 pada Kuis 1: Fungsi Komposisi & Invers',
+      timestamp: '2 hari lalu',
+    },
+  ],
+};
